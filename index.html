@@ -3127,7 +3127,7 @@ body {
         const dHip = Math.hypot(fh.x - tj.hipX, fh.y - tj.hipY);
         const dNewHand = Math.hypot(fh.x - targetHandHold.x, fh.y - targetHandHold.y);
         const dOtherHand = otherHandPos ? Math.hypot(fh.x - otherHandPos.x, fh.y - otherHandPos.y) : 0;
-        if (dHip <= p.legMaxR * 1.05 && dNewHand <= armPlusLegMax && dOtherHand <= armPlusLegMax && !isFootTooHigh(fh.y, tj)) {
+        if (dHip <= p.legMaxR * 1.18 && dNewHand <= armPlusLegMax && dOtherHand <= armPlusLegMax && !isFootTooHigh(fh.y, tj)) {
           validCount++;
         }
       }
@@ -3178,7 +3178,7 @@ body {
     }
 
     const overDist = dist - limb.maxR;
-    const neededShift = dist - limb.maxR * 0.88;
+    const neededShift = dist - limb.maxR * 0.96;
     const ux = dx / dist;
     const uy = dy / dist;
     const fullTargetBody = {
@@ -3334,7 +3334,8 @@ body {
             (hl) => Math.hypot(fh.x - hl.x, fh.y - hl.y) > armPlusLegMax
           );
           const aboveHead = isFootTooHigh(fh.y, joints);
-          if (wasDyno || dHip > p.legMaxR * 1.05 || exceedsArmLeg || aboveHead) {
+          // Only drop a foot when physically out of stretched arm+torso+leg reach (or above head / dyno)
+          if (wasDyno || exceedsArmLeg || aboveHead || (activeHands.length === 0 && dHip > p.legMaxR * 1.05)) {
             fLimb.holdId = null;
             droppedFeetCount++;
             playPopSound();
@@ -3480,8 +3481,8 @@ body {
         const exceedsArmLeg = activeHands.some(
           (hp) => Math.hypot(fLimb.x - hp.x, fLimb.y - hp.y) > armPlusLegMax
         );
-        const aboveHead = settings.noFootAboveHead && fLimb.y < estHeadY;
-        if (isDyno || dHip > p.legMaxR * 1.05 || exceedsArmLeg || aboveHead) {
+        const aboveHead = !p.allowLegAboveHead && settings.noFootAboveHead && fLimb.y < estHeadY;
+        if (isDyno || exceedsArmLeg || aboveHead || (activeHands.length === 0 && dHip > p.legMaxR * 1.05)) {
           dropsLegCount++;
         }
       }
@@ -3574,7 +3575,22 @@ body {
         ? hands.filter((h) => h.key === state.lastGrabbedHandKey)
         : hands;
 
-    for (let iter = 0; iter < 3; iter++) {
+    for (let iter = 0; iter < 4; iter++) {
+      // Keep hip within leg reach of anchored feet so arms stretch out before feet pop off
+      for (const fLimb of feet) {
+        const hpX = targetX;
+        const hpY = targetY + torsoHalf;
+        const dx = hpX - fLimb.x;
+        const dy = hpY - fLimb.y;
+        const d = Math.hypot(dx, dy);
+        const maxLegStretch = fLimb.maxR * 1.02;
+        if (d > maxLegStretch && d > 0.001) {
+          const pull = (d - maxLegStretch) / d;
+          targetX -= dx * pull;
+          targetY -= dy * pull;
+        }
+      }
+      // Then pull shoulder within arm reach of anchored hands (hand takes priority if stretched past both)
       for (const hLimb of relaxHands) {
         const shX = targetX;
         const shY = targetY - torsoHalf;
@@ -3638,8 +3654,8 @@ body {
           const exceedsArmLeg = activeHands.some(
             (hl) => Math.hypot(h.x - hl.x, h.y - hl.y) > armPlusLegMax
           );
-          const aboveHead = settings.noFootAboveHead && h.y < joints.headY - 2;
-          if (dHip > p.legMaxR * 1.05 || exceedsArmLeg || aboveHead) {
+          const aboveHead = !p.allowLegAboveHead && settings.noFootAboveHead && h.y < joints.headY - 2;
+          if (exceedsArmLeg || aboveHead || (activeHands.length === 0 && dHip > p.legMaxR * 1.05)) {
             fLimb.holdId = null;
             playPopSound();
             spawnChalk(h.x, h.y, "#d97706", 6);
