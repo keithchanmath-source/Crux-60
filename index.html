@@ -796,34 +796,34 @@ body {
   box-shadow: 0 0 0 3px rgba(202, 138, 4, 0.36), 0 8px 24px rgba(234, 179, 8, 0.35);
 }
 
-/* Teal Minimalist Styling for Custom Mode Card */
+/* Blue Minimalist Styling for Custom Mode Card */
 .body-card.custom-card {
   grid-column: 1 / -1;
-  border-color: #14b8a6;
-  background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 55%, #f8fafc 100%);
+  border-color: #3b82f6;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 55%, #f8fafc 100%);
 }
 
 .body-card.custom-card:hover {
-  border-color: #0d9488;
-  background: linear-gradient(135deg, #ccfbf1 0%, #f0fdfa 100%);
+  border-color: #2563eb;
+  background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%);
 }
 
 .body-card.custom-card .body-card-tag {
-  color: #0f766e;
+  color: #1d4ed8;
 }
 
 .body-card.custom-card .climber-thumb {
-  background: #f0fdfa;
-  border-color: rgba(13, 148, 136, 0.35);
+  background: #eff6ff;
+  border-color: rgba(37, 99, 235, 0.35);
 }
 
 .body-card.custom-card.selected {
-  border-color: #0d9488;
-  box-shadow: 0 0 0 2.5px rgba(13, 148, 136, 0.25);
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2.5px rgba(37, 99, 235, 0.25);
 }
 
 .stat-bar-fill.teal {
-  background: linear-gradient(90deg, #0d9488, #14b8a6);
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
 }
 
 .custom-customize-btn {
@@ -833,8 +833,8 @@ body {
   margin-top: 5px;
   padding: 3px 10px;
   border-radius: 999px;
-  border: 1px solid #0d9488;
-  background: #0d9488;
+  border: 1px solid #2563eb;
+  background: #2563eb;
   color: #ffffff;
   font-size: 9.5px;
   font-weight: 700;
@@ -848,26 +848,26 @@ body {
 }
 
 .cover-rec-pill.custom {
-  background: #f0fdfa;
-  border-color: rgba(13, 148, 136, 0.42);
-  color: #0f766e;
+  background: #eff6ff;
+  border-color: rgba(37, 99, 235, 0.42);
+  color: #1d4ed8;
 }
 
 .stat-item.custom .stat-label {
-  color: #0f766e;
+  color: #1d4ed8;
 }
 
 .stat-item.custom .stat-value {
-  color: #115e59;
+  color: #1e3a8a;
 }
 
 .modal-grade-box.custom {
-  background: #f0fdfa;
-  border-color: rgba(13, 148, 136, 0.45);
+  background: #eff6ff;
+  border-color: rgba(37, 99, 235, 0.45);
 }
 
 .modal-grade-box.custom .mg-kicker {
-  color: #0f766e;
+  color: #1d4ed8;
 }
 
 /* Custom Builder Modal */
@@ -903,14 +903,14 @@ body {
 }
 
 .custom-name-input:focus {
-  border-color: #0d9488;
+  border-color: #2563eb;
 }
 
 .custom-pts-pill {
   flex-shrink: 0;
   padding: 6px 12px;
   border-radius: 999px;
-  background: #0d9488;
+  background: #2563eb;
   color: #ffffff;
   font-size: 11.5px;
   font-weight: 800;
@@ -979,8 +979,8 @@ body {
 }
 
 .custom-up-btn:hover:not(:disabled) {
-  border-color: #0d9488;
-  background: #f0fdfa;
+  border-color: #2563eb;
+  background: #eff6ff;
 }
 
 .custom-up-btn:disabled {
@@ -989,8 +989,8 @@ body {
 }
 
 .custom-up-btn.unlocked {
-  border-color: #0d9488;
-  background: #ccfbf1;
+  border-color: #2563eb;
+  background: #dbeafe;
   opacity: 1;
   cursor: default;
 }
@@ -1020,7 +1020,7 @@ body {
 }
 
 .custom-up-btn.unlocked .custom-up-badge {
-  background: #0d9488;
+  background: #2563eb;
 }
 
 .custom-up-btn:disabled .custom-up-badge {
@@ -1729,6 +1729,9 @@ body {
                 <circle class="cc-acc-fill" cx="298" cy="132" r="2.2" fill="#0284c7" />
               </g>
 
+              <!-- 7th Climber: Custom Mode (Blue, dynamically scaled by arm & leg length once unlocked) -->
+              <g id="cover-custom-group" class="cover-climber" display="none"></g>
+
               <!-- Subtle labels under the climbers -->
               <g font-family="Inter, system-ui, sans-serif" font-size="7.5" font-weight="700" text-anchor="middle" fill="#64748b">
                 <text id="cover-static-label" x="72" y="172">STATIC</text>
@@ -1737,6 +1740,7 @@ body {
                 <text id="cover-totto-label" x="204" y="172" fill="#b45309" display="none">TOTTO</text>
                 <text id="cover-dyno-label" x="234" y="172">DYNO</text>
                 <text id="cover-balanced-label" x="288" y="172">BALANCED</text>
+                <text id="cover-custom-label" x="304" y="172" fill="#1d4ed8" display="none">CUSTOM</text>
               </g>
             </svg>
           </div>
@@ -2270,7 +2274,7 @@ body {
       allowLegAboveHead: Boolean(a.allowLegAboveHead),
       fullCircleReach: Boolean(a.fullCircleReach),
       separateRecord: true,
-      dotColor: "#0d9488",
+      dotColor: "#2563eb",
       bars: {
         arm: clamp(Math.round((armMaxR / 130) * 100), 20, 100),
         leg: clamp(Math.round((legMaxR / 130) * 100), 20, 100),
@@ -2499,12 +2503,14 @@ body {
   const coverTottoGroup = document.getElementById("cover-totto-group");
   const coverDynoGroup = document.getElementById("cover-dyno-group");
   const coverBalancedGroup = document.getElementById("cover-balanced-group");
+  const coverCustomGroup = document.getElementById("cover-custom-group");
   const coverStaticLabel = document.getElementById("cover-static-label");
   const coverReachLabel = document.getElementById("cover-reach-label");
   const coverLegendLabel = document.getElementById("cover-legend-label");
   const coverTottoLabel = document.getElementById("cover-totto-label");
   const coverDynoLabel = document.getElementById("cover-dyno-label");
   const coverBalancedLabel = document.getElementById("cover-balanced-label");
+  const coverCustomLabel = document.getElementById("cover-custom-label");
   const coverRecords = document.getElementById("cover-records");
   const coverStartBtn = document.getElementById("cover-start-btn");
   const coverSettingsBtn = document.getElementById("cover-settings-btn");
@@ -4964,11 +4970,11 @@ body {
       ctx.stroke();
       ctx.restore();
     } else if (p.isCustom) {
-      // Custom Climber: teal headband + wrist tape
+      // Custom Climber: blue headband + blue wrist tape
       ctx.save();
       ctx.translate(sHead.x, sHead.y);
       ctx.rotate(fallAngle);
-      ctx.strokeStyle = "#14b8a6";
+      ctx.strokeStyle = "#60a5fa";
       ctx.lineWidth = 2.8;
       ctx.lineCap = "round";
       ctx.beginPath();
@@ -4980,7 +4986,7 @@ body {
       [sLH, sRH].forEach((hp) => {
         ctx.beginPath();
         ctx.arc(hp.x, hp.y, 10.5, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(13, 148, 136, 0.35)";
+        ctx.strokeStyle = "rgba(37, 99, 235, 0.35)";
         ctx.lineWidth = 1.4;
         ctx.stroke();
       });
@@ -5040,9 +5046,9 @@ body {
       drawClimberAccessories(p, sShoulder, sHip, sHead, sLH, sRH, fallAngle);
     }
 
-    const bodyPrimary = p.isTotto ? "#a16207" : p.isCrimson ? "#dc2626" : "#0f172a";
-    const bodySecondary = p.isTotto ? "#b45309" : p.isCrimson ? "#b91c1c" : "#1e293b";
-    const bodyMuted = p.isTotto ? "#854d0e" : p.isCrimson ? "#991b1b" : "#334155";
+    const bodyPrimary = p.isCustom ? "#2563eb" : p.isTotto ? "#a16207" : p.isCrimson ? "#dc2626" : "#0f172a";
+    const bodySecondary = p.isCustom ? "#1d4ed8" : p.isTotto ? "#b45309" : p.isCrimson ? "#b91c1c" : "#1e293b";
+    const bodyMuted = p.isCustom ? "#1e40af" : p.isTotto ? "#854d0e" : p.isCrimson ? "#991b1b" : "#334155";
 
     drawMinimalLimb(sHip.x, sHip.y, ikLF.jx, ikLF.jy, sLF.x, sLF.y, bodySecondary);
     drawMinimalLimb(sHip.x, sHip.y, ikRF.jx, ikRF.jy, sRF.x, sRF.y, bodyMuted);
@@ -5296,18 +5302,27 @@ body {
 
     // Match the cover-art poses at a larger 60x74 icon size
     if (profile.isCustom) {
+      const armScale = clamp(profile.armMaxR / 90, 0.85, 1.65);
+      const legScale = clamp(profile.legMaxR / 90, 0.85, 1.65);
+      const legH = clamp(18 * legScale, 15, 30);
+      const hipY = 73 - legH;
+      const shY = hipY - 21;
+      const headY = Math.max(8, shY - 11);
+      const armOutX = clamp(10.5 * armScale, 9, 19);
+      const handOutX = clamp(12.5 * armScale, 10, 22);
+      const kneeY = hipY + legH * 0.5;
       return `<svg width="60" height="74" viewBox="0 0 60 76" fill="none" aria-hidden="true">
-        <g stroke="#0f172a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="30" y1="30" x2="30" y2="54" stroke-width="3.6"/>
-          <polyline points="30,30 17,40 16,52"/>
-          <polyline points="30,30 43,40 44,52"/>
-          <polyline points="30,54 23,64 23,73"/>
-          <polyline points="30,54 37,64 37,73"/>
+        <g stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="30" y1="${shY}" x2="30" y2="${hipY}" stroke-width="3.6"/>
+          <polyline points="30,${shY} ${30 - armOutX},${shY + 10} ${30 - handOutX},${shY + 21}"/>
+          <polyline points="30,${shY} ${30 + armOutX},${shY + 10} ${30 + handOutX},${shY + 21}"/>
+          <polyline points="30,${hipY} 23,${kneeY} 23,73"/>
+          <polyline points="30,${hipY} 37,${kneeY} 37,73"/>
         </g>
-        <circle cx="30" cy="19" r="5.5" fill="#0f172a"/>
-        <line x1="25" y1="17" x2="35" y2="17" stroke="#14b8a6" stroke-width="2.2" stroke-linecap="round"/>
-        <circle cx="16" cy="52" r="2.3" fill="#0d9488"/>
-        <circle cx="44" cy="52" r="2.3" fill="#0d9488"/>
+        <circle cx="30" cy="${headY}" r="5.4" fill="#2563eb"/>
+        <line x1="25" y1="${headY - 2}" x2="35" y2="${headY - 2}" stroke="#93c5fd" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="${30 - handOutX}" cy="${shY + 21}" r="2.2" fill="#1d4ed8"/>
+        <circle cx="${30 + handOutX}" cy="${shY + 21}" r="2.2" fill="#1d4ed8"/>
       </svg>`;
     }
     if (baseId === "static_climber") {
@@ -5645,6 +5660,7 @@ body {
         saveRecords();
         renderCustomBuilder();
         renderBodyTypeCards();
+        updateCoverMeta();
       });
       customStatsGrid.appendChild(btn);
     }
@@ -5671,6 +5687,7 @@ body {
         saveRecords();
         renderCustomBuilder();
         renderBodyTypeCards();
+        updateCoverMeta();
       });
       customAbilitiesGrid.appendChild(btn);
     }
@@ -5720,6 +5737,7 @@ body {
     saveRecords();
     renderCustomBuilder();
     renderBodyTypeCards();
+    updateCoverMeta();
     showToast("Custom stats refunded!", 1600);
   });
 
@@ -5758,8 +5776,11 @@ body {
     if (coverBalancedGroup) coverBalancedGroup.classList.toggle("crimson-unlocked", isAwakenOn("balanced"));
 
     const tottoUnlocked = isCrimsonUnlocked("legendary");
+    const customUnlocked = isCustomUnlocked();
     if (coverSubText) {
-      coverSubText.textContent = tottoUnlocked
+      coverSubText.textContent = customUnlocked
+        ? "Seven distinct climbers. One vertical wall. Sixty seconds."
+        : tottoUnlocked
         ? "Six distinct climbers. One vertical wall. Sixty seconds."
         : "Five distinct climbers. One vertical wall. Sixty seconds.";
     }
@@ -5773,10 +5794,12 @@ body {
       coverLegendLabel.setAttribute("fill", "#4338ca");
     }
 
-    // Shift cover climbers cleanly between 5-climber and 6-climber (Totto unlocked) layouts
-    const shifts = tottoUnlocked
-      ? { static: -12, reach: -18, legend: -24, dyno: 18, balanced: 12 }
-      : { static: 0, reach: 0, legend: 0, dyno: 0, balanced: 0 };
+    // Shift cover climbers cleanly between 5-climber, 6-climber (Totto), and 7-climber (Custom) layouts
+    const shifts = customUnlocked
+      ? { static: -16, reach: -29, legend: -42, totto: -24, dyno: -12, balanced: -25 }
+      : tottoUnlocked
+      ? { static: -12, reach: -18, legend: -24, totto: 0, dyno: 18, balanced: 12 }
+      : { static: 0, reach: 0, legend: 0, totto: 0, dyno: 0, balanced: 0 };
     const applyShift = (el, dx) => {
       if (el) el.setAttribute("transform", dx ? `translate(${dx}, 0)` : "");
     };
@@ -5786,6 +5809,8 @@ body {
     applyShift(coverReachLabel, shifts.reach);
     applyShift(coverLegendGroup, shifts.legend);
     applyShift(coverLegendLabel, shifts.legend);
+    applyShift(coverTottoGroup, shifts.totto);
+    applyShift(coverTottoLabel, shifts.totto);
     applyShift(coverDynoGroup, shifts.dyno);
     applyShift(coverDynoLabel, shifts.dyno);
     applyShift(coverBalancedGroup, shifts.balanced);
@@ -5793,6 +5818,42 @@ body {
 
     if (coverTottoGroup) coverTottoGroup.setAttribute("display", tottoUnlocked ? "inline" : "none");
     if (coverTottoLabel) coverTottoLabel.setAttribute("display", tottoUnlocked ? "inline" : "none");
+
+    if (coverCustomGroup && coverCustomLabel) {
+      if (customUnlocked) {
+        const cp = buildCustomProfile();
+        const cx = 304;
+        const groundY = 156;
+        const armScale = clamp(cp.armMaxR / 90, 0.85, 1.75);
+        const legScale = clamp(cp.legMaxR / 90, 0.85, 1.75);
+        const legH = clamp(22 * legScale, 18, 48);
+        const hipY = groundY - legH;
+        const shY = hipY - 22;
+        const headY = Math.max(18, shY - 11);
+        const elbowX = clamp(10 * armScale, 8, 18);
+        const handX = clamp(12 * armScale, 9, 21);
+        const kneeY = hipY + legH * 0.5;
+        coverCustomGroup.innerHTML = `
+          <g stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="${cx}" y1="${shY}" x2="${cx}" y2="${hipY}" stroke-width="3.6" />
+            <polyline points="${cx},${shY} ${cx - elbowX},${shY + 10} ${cx - handX},${shY + 21}" />
+            <polyline points="${cx},${shY} ${cx + elbowX},${shY + 10} ${cx + handX},${shY + 21}" />
+            <polyline points="${cx},${hipY} ${cx - 6},${kneeY} ${cx - 6},${groundY}" />
+            <polyline points="${cx},${hipY} ${cx + 6},${kneeY} ${cx + 6},${groundY}" />
+          </g>
+          <circle cx="${cx}" cy="${headY}" r="5.3" fill="#2563eb" />
+          <line x1="${cx - 5}" y1="${headY - 2}" x2="${cx + 5}" y2="${headY - 2}" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" />
+          <circle cx="${cx - handX}" cy="${shY + 21}" r="2.2" fill="#1d4ed8" />
+          <circle cx="${cx + handX}" cy="${shY + 21}" r="2.2" fill="#1d4ed8" />
+        `;
+        coverCustomGroup.setAttribute("display", "inline");
+        coverCustomLabel.textContent = (records.custom.name || "CUSTOM").trim().slice(0, 9).toUpperCase();
+        coverCustomLabel.setAttribute("display", "inline");
+      } else {
+        coverCustomGroup.setAttribute("display", "none");
+        coverCustomLabel.setAttribute("display", "none");
+      }
+    }
 
     coverRecords.innerHTML = "";
     const activeBest = getTypeBest(p.id);
