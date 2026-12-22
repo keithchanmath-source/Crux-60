@@ -796,6 +796,254 @@ body {
   box-shadow: 0 0 0 3px rgba(202, 138, 4, 0.36), 0 8px 24px rgba(234, 179, 8, 0.35);
 }
 
+/* Teal Minimalist Styling for Custom Mode Card */
+.body-card.custom-card {
+  grid-column: 1 / -1;
+  border-color: #14b8a6;
+  background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 55%, #f8fafc 100%);
+}
+
+.body-card.custom-card:hover {
+  border-color: #0d9488;
+  background: linear-gradient(135deg, #ccfbf1 0%, #f0fdfa 100%);
+}
+
+.body-card.custom-card .body-card-tag {
+  color: #0f766e;
+}
+
+.body-card.custom-card .climber-thumb {
+  background: #f0fdfa;
+  border-color: rgba(13, 148, 136, 0.35);
+}
+
+.body-card.custom-card.selected {
+  border-color: #0d9488;
+  box-shadow: 0 0 0 2.5px rgba(13, 148, 136, 0.25);
+}
+
+.stat-bar-fill.teal {
+  background: linear-gradient(90deg, #0d9488, #14b8a6);
+}
+
+.custom-customize-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid #0d9488;
+  background: #0d9488;
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+
+.custom-customize-btn:hover {
+  filter: brightness(1.08);
+}
+
+.cover-rec-pill.custom {
+  background: #f0fdfa;
+  border-color: rgba(13, 148, 136, 0.42);
+  color: #0f766e;
+}
+
+.stat-item.custom .stat-label {
+  color: #0f766e;
+}
+
+.stat-item.custom .stat-value {
+  color: #115e59;
+}
+
+.modal-grade-box.custom {
+  background: #f0fdfa;
+  border-color: rgba(13, 148, 136, 0.45);
+}
+
+.modal-grade-box.custom .mg-kicker {
+  color: #0f766e;
+}
+
+/* Custom Builder Modal */
+.custom-modal {
+  max-width: 560px;
+  text-align: left;
+  padding: 20px;
+  max-height: 88dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.custom-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.custom-name-input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 11px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border);
+  background: #ffffff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.custom-name-input:focus {
+  border-color: #0d9488;
+}
+
+.custom-pts-pill {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #0d9488;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.custom-pts-pill.empty {
+  background: #e2e8f0;
+  color: #64748b;
+}
+
+.custom-summary-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.custom-sum-cell {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 4px;
+  text-align: center;
+}
+
+.custom-sum-cell span {
+  display: block;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.custom-sum-cell strong {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-top: 1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.custom-upgrade-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.custom-up-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: #f8fafc;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.custom-up-btn:hover:not(:disabled) {
+  border-color: #0d9488;
+  background: #f0fdfa;
+}
+
+.custom-up-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.custom-up-btn.unlocked {
+  border-color: #0d9488;
+  background: #ccfbf1;
+  opacity: 1;
+  cursor: default;
+}
+
+.custom-up-info strong {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.custom-up-info small {
+  display: block;
+  font-size: 9.5px;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+.custom-up-badge {
+  flex-shrink: 0;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.custom-up-btn.unlocked .custom-up-badge {
+  background: #0d9488;
+}
+
+.custom-up-btn:disabled .custom-up-badge {
+  background: #cbd5e1;
+  color: #475569;
+}
+
+.custom-footer-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.custom-footer-actions .secondary-btn {
+  flex: 0 0 auto;
+  width: auto;
+  padding: 10px 14px;
+}
+
+.custom-footer-actions .primary-btn {
+  flex: 1;
+}
+
 .stat-bar-fill.crimson {
   background: #dc2626;
 }
@@ -1547,6 +1795,40 @@ body {
           </div>
         </div>
       </div>
+
+      <div id="custom-overlay" class="overlay hidden">
+        <div class="modal custom-modal">
+          <div class="settings-header">
+            <div>
+              <div class="modal-badge">CUSTOM CLIMBER</div>
+              <h2>Build Your Climber</h2>
+            </div>
+            <button id="close-custom-btn" class="icon-btn" title="Close" aria-label="Close Custom Builder">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+
+          <div class="custom-name-row">
+            <input id="custom-name-input" class="custom-name-input" type="text" maxlength="18" placeholder="Name your climber..." aria-label="Custom climber name" />
+            <span id="custom-pts-pill" class="custom-pts-pill">0 pts</span>
+          </div>
+
+          <div id="custom-summary-bar" class="custom-summary-bar"></div>
+
+          <p class="settings-section-label">Stats (+1 pt each · repeatable)</p>
+          <div id="custom-stats-grid" class="custom-upgrade-list"></div>
+
+          <p class="settings-section-label">Special Abilities (+1 pt each)</p>
+          <div id="custom-abilities-grid" class="custom-upgrade-list"></div>
+
+          <p class="settings-section-label" style="margin-top: 4px; text-transform: none; letter-spacing: 0;">Earn +1 stat point for every new V grade reached in Custom Mode (VB, V0, V1, ...).</p>
+
+          <div class="custom-footer-actions">
+            <button id="custom-reset-btn" class="secondary-btn" type="button">Reset</button>
+            <button id="custom-done-btn" class="primary-btn" type="button">Done</button>
+          </div>
+        </div>
+      </div>
     </main>
   </div>
 
@@ -1578,6 +1860,7 @@ body {
   const LEGENDARY_UNLOCK_MIN_M = 19.2; // V4 threshold (16 * 1.2)
   const CRIMSON_UNLOCK_MIN_M = 26.4;   // V6 threshold (22 * 1.2)
   const TOTTO_UNLOCK_MIN_M = 45.6;     // V10 threshold (38 * 1.2)
+  const CUSTOM_UNLOCK_MIN_M = 55.2;    // Totto V12 threshold
 
   const BODY_TYPES = {
     static_climber: {
@@ -1915,6 +2198,85 @@ body {
     if (legBest >= TOTTO_UNLOCK_MIN_M && STANDARD_CLIMBER_IDS.every((id) => rec.easterEggs[id])) {
       rec.easterEggs.legendary = true;
     }
+    if ((rec.typeBests.totto || 0) >= CUSTOM_UNLOCK_MIN_M) {
+      rec.custom.unlocked = true;
+    }
+  }
+
+  function defaultCustomData() {
+    return {
+      name: "Custom",
+      unlocked: false,
+      points: 0,
+      maxGradeEarnedIdx: -1,
+      upgrades: {
+        arm: 0,
+        leg: 0,
+        recovery: 0,
+        endurance: 0,
+        dyno: 0,
+      },
+      abilities: {
+        autoFootOnDyno: false,
+        hasDoubleDyno: false,
+        canMatchCrimp: false,
+        canFootDualTexture: false,
+        restOnThreeLimbs: false,
+        allowLegAboveHead: false,
+        fullCircleReach: false,
+      },
+    };
+  }
+
+  function buildCustomProfile(c = records.custom) {
+    const u = c.upgrades;
+    const a = c.abilities;
+    const name = (c.name || "Custom").trim() || "Custom";
+    const armMaxR = 90 + u.arm * 10;
+    const legMaxR = 90 + u.leg * 10;
+    const recover2Legs = 13 + u.recovery * 5;
+    const drain1Leg = Math.max(0, 11 - u.endurance);
+    const drain0Legs = Math.max(0, 22 - u.endurance);
+    const dynoCostScale = Math.max(0, Number((1.35 - u.dyno * 0.2).toFixed(2)));
+    const armSeg = Math.round(armMaxR * 0.545);
+    const legSeg = Math.round(legMaxR * 0.55);
+    const endScore = clamp(Math.round(((recover2Legs / 30) * 0.55 + ((22 - drain0Legs) / 22) * 0.45) * 100), 18, 100);
+    return {
+      id: "custom",
+      isCustom: true,
+      hiddenUntilUnlocked: true,
+      shortName: name.slice(0, 14),
+      title: name,
+      tag: `${c.points} pt${c.points === 1 ? "" : "s"} available · Custom Build`,
+      desc: `Arm ${armMaxR} · Leg ${legMaxR} · Rest +${recover2Legs}/s · Drain -${drain1Leg}/-${drain0Legs}/s · Dyno ${dynoCostScale.toFixed(2)}×`,
+      torsoHalf: 24,
+      armMinR: 17,
+      armMaxR,
+      armSeg,
+      legMinR: 19,
+      legMaxR,
+      legSeg,
+      twoHandSpanMult: armMaxR >= 115 ? 1.85 : 1.75,
+      recover2Legs,
+      drain1Leg,
+      drain0Legs,
+      dynoCostScale,
+      mustKeepOneFoot: false,
+      autoFootOnDyno: Boolean(a.autoFootOnDyno),
+      hasDoubleDyno: Boolean(a.autoFootOnDyno && a.hasDoubleDyno),
+      canMatchCrimp: Boolean(a.canMatchCrimp),
+      canFootDualTexture: Boolean(a.canFootDualTexture),
+      restOnThreeLimbs: Boolean(a.restOnThreeLimbs),
+      allowLegAboveHead: Boolean(a.allowLegAboveHead),
+      fullCircleReach: Boolean(a.fullCircleReach),
+      separateRecord: true,
+      dotColor: "#0d9488",
+      bars: {
+        arm: clamp(Math.round((armMaxR / 130) * 100), 20, 100),
+        leg: clamp(Math.round((legMaxR / 130) * 100), 20, 100),
+        endurance: endScore,
+      },
+    };
   }
 
   function loadRecords() {
@@ -1930,6 +2292,7 @@ body {
         crimson_dyno: 0,
         crimson_balanced: 0,
         totto: 0,
+        custom: 0,
       },
       legendaryUnlocked: false,
       easterEggs: {
@@ -1939,6 +2302,7 @@ body {
         balanced: false,
         legendary: false,
       },
+      custom: defaultCustomData(),
     };
     try {
       const raw = localStorage.getItem(RECORDS_STORAGE_KEY);
@@ -1956,6 +2320,26 @@ body {
         if (parsed && parsed.easterEggs) {
           for (const k of Object.keys(base.easterEggs)) {
             if (parsed.easterEggs[k]) base.easterEggs[k] = true;
+          }
+        }
+        if (parsed && parsed.custom && typeof parsed.custom === "object") {
+          const pc = parsed.custom;
+          if (typeof pc.name === "string" && pc.name.trim()) base.custom.name = pc.name.trim().slice(0, 18);
+          if (pc.unlocked) base.custom.unlocked = true;
+          if (Number.isFinite(pc.points) && pc.points >= 0) base.custom.points = Math.floor(pc.points);
+          if (Number.isFinite(pc.maxGradeEarnedIdx) && pc.maxGradeEarnedIdx >= -1) {
+            base.custom.maxGradeEarnedIdx = Math.floor(pc.maxGradeEarnedIdx);
+          }
+          if (pc.upgrades && typeof pc.upgrades === "object") {
+            for (const k of Object.keys(base.custom.upgrades)) {
+              const v = Number(pc.upgrades[k]);
+              if (Number.isFinite(v) && v >= 0) base.custom.upgrades[k] = Math.floor(v);
+            }
+          }
+          if (pc.abilities && typeof pc.abilities === "object") {
+            for (const k of Object.keys(base.custom.abilities)) {
+              base.custom.abilities[k] = Boolean(pc.abilities[k]);
+            }
           }
         }
       }
@@ -1986,8 +2370,13 @@ body {
     return Boolean(records.easterEggs && records.easterEggs[baseId]);
   }
 
+  function isCustomUnlocked() {
+    return Boolean(records.custom && (records.custom.unlocked || (records.typeBests.totto || 0) >= CUSTOM_UNLOCK_MIN_M));
+  }
+
   function isProfileSelectable(profile) {
     if (!profile) return false;
+    if (profile.id === "custom") return isCustomUnlocked();
     if (profile.id === "legendary") return isLegendaryUnlocked();
     if (profile.hiddenUntilUnlocked) return isCrimsonUnlocked(profile.baseId);
     return true;
@@ -2015,9 +2404,11 @@ body {
             }
           }
         }
-        if (parsed && BODY_TYPES[parsed.bodyType]) {
-          const cand = BODY_TYPES[parsed.bodyType];
-          const validId = isProfileSelectable(cand) ? parsed.bodyType : "balanced";
+        if (parsed && (BODY_TYPES[parsed.bodyType] || parsed.bodyType === "custom")) {
+          const validId =
+            parsed.bodyType === "custom"
+              ? isCustomUnlocked() ? "custom" : "balanced"
+              : isProfileSelectable(BODY_TYPES[parsed.bodyType]) ? parsed.bodyType : "balanced";
           if (BODY_TYPES[validId] && BODY_TYPES[validId].isCrimson && BODY_TYPES[validId].baseId) {
             awakened[BODY_TYPES[validId].baseId] = true;
           }
@@ -2041,6 +2432,9 @@ body {
   let settings = loadSettings();
 
   function getProfile() {
+    if (settings.bodyType === "custom" && isCustomUnlocked()) {
+      return buildCustomProfile();
+    }
     const p = BODY_TYPES[settings.bodyType];
     if (!p || !isProfileSelectable(p)) {
       return BODY_TYPES.balanced;
@@ -2124,7 +2518,18 @@ body {
   const settingsLockNote = document.getElementById("settings-lock-note");
   const applySettingsBtn = document.getElementById("apply-settings-btn");
 
+  const customOverlay = document.getElementById("custom-overlay");
+  const closeCustomBtn = document.getElementById("close-custom-btn");
+  const customNameInput = document.getElementById("custom-name-input");
+  const customPtsPill = document.getElementById("custom-pts-pill");
+  const customSummaryBar = document.getElementById("custom-summary-bar");
+  const customStatsGrid = document.getElementById("custom-stats-grid");
+  const customAbilitiesGrid = document.getElementById("custom-abilities-grid");
+  const customResetBtn = document.getElementById("custom-reset-btn");
+  const customDoneBtn = document.getElementById("custom-done-btn");
+
   let settingsOpen = false;
+  let customOpen = false;
   let reopenEndOverlay = false;
   let pendingBodyType = settings.bodyType;
 
@@ -2560,6 +2965,7 @@ body {
   }
 
   function isFootTooHigh(footY, joints = getTorsoJoints()) {
+    if (state && state.profile && state.profile.allowLegAboveHead) return false;
     return settings.noFootAboveHead && footY < joints.headY;
   }
 
@@ -2574,6 +2980,7 @@ body {
   }
 
   function isWithinReachSector(wx, wy, origin, side) {
+    if (state && state.profile && state.profile.fullCircleReach) return true;
     const dx = wx - origin.x;
     const dy = wy - origin.y;
     const d = Math.hypot(dx, dy);
@@ -2585,7 +2992,7 @@ body {
 
   function computeDeadpointEnergyCost(overDist) {
     if (overDist <= 0) return 0;
-    const scale = clamp(state.profile.dynoCostScale, 0.72, 1.25);
+    const scale = state.profile.isCustom ? state.profile.dynoCostScale : clamp(state.profile.dynoCostScale, 0.72, 1.25);
     return (4 + overDist * 0.14 + Math.pow(overDist / 75, 2) * 3.5) * scale;
   }
 
@@ -3293,6 +3700,7 @@ body {
     const legendary = isLegendaryMode();
     const prevTypeBest = records.typeBests[p.id] || 0;
     const wasUnlocked = isLegendaryUnlocked();
+    const wasCustomUnlocked = isCustomUnlocked();
 
     const prevEggs = { ...records.easterEggs };
 
@@ -3303,6 +3711,16 @@ body {
       isNewTypeBest = true;
     }
 
+    let gainedCustomPts = 0;
+    if (p.isCustom) {
+      const runGrade = getVGradeInfo(state.maxHeightM, true);
+      if (runGrade.index > records.custom.maxGradeEarnedIdx) {
+        gainedCustomPts = runGrade.index - records.custom.maxGradeEarnedIdx;
+        records.custom.maxGradeEarnedIdx = runGrade.index;
+        records.custom.points += gainedCustomPts;
+      }
+    }
+
     syncUnlockFlags(records);
     const nowUnlocked = isLegendaryUnlocked();
     const justUnlockedLegendary = !wasUnlocked && nowUnlocked;
@@ -3310,21 +3728,36 @@ body {
       (id) => !prevEggs[id] && records.easterEggs[id]
     );
     const justUnlockedTotto = !prevEggs.legendary && records.easterEggs.legendary;
+    const justUnlockedCustom = !wasCustomUnlocked && isCustomUnlocked();
 
     saveRecords();
     updateHUD();
     updateCoverMeta();
 
     if (wonByTimer) {
-      modalBadge.textContent = p.id === "totto" ? "TOTTO · TIME'S UP" : legendary ? "LEGENDARY · COMPLETE" : "TIME'S UP — COMPLETE";
+      modalBadge.textContent = p.isCustom
+        ? `${p.shortName.toUpperCase()} · COMPLETE`
+        : p.id === "totto"
+        ? "TOTTO · TIME'S UP"
+        : legendary
+        ? "LEGENDARY · COMPLETE"
+        : "TIME'S UP — COMPLETE";
       modalBadge.classList.remove("fell");
       modalTitle.textContent = "Great Climb!";
-      modalSubtitle.textContent = legendary
+      modalSubtitle.textContent = p.isCustom
+        ? "Custom run complete."
+        : legendary
         ? "Legendary run complete."
         : "You stayed on the wall until the buzzer.";
       playFinishSound();
     } else {
-      modalBadge.textContent = p.id === "totto" ? "TOTTO · FELL" : legendary ? "LEGENDARY · FELL" : "FELL OFF THE WALL";
+      modalBadge.textContent = p.isCustom
+        ? `${p.shortName.toUpperCase()} · FELL`
+        : p.id === "totto"
+        ? "TOTTO · FELL"
+        : legendary
+        ? "LEGENDARY · FELL"
+        : "FELL OFF THE WALL";
       modalBadge.classList.add("fell");
       modalTitle.textContent = "You Fell!";
       modalSubtitle.textContent = state.fallReason;
@@ -3334,9 +3767,16 @@ body {
     const typeBestVal = records.typeBests[p.id] || 0;
     const typeBestG = getVGradeInfo(typeBestVal, legendary);
 
-    modalGradeBox.classList.toggle("legendary", legendary && !p.isTotto);
+    modalGradeBox.classList.toggle("legendary", legendary && !p.isTotto && !p.isCustom);
     modalGradeBox.classList.toggle("totto", Boolean(p.isTotto));
-    modalGradeKicker.textContent = p.id === "totto" ? "TOTTO GRADE" : legendary ? "LEGENDARY GRADE" : `${p.shortName.toUpperCase()} GRADE`;
+    modalGradeBox.classList.toggle("custom", Boolean(p.isCustom));
+    modalGradeKicker.textContent = p.isCustom
+      ? `${p.shortName.toUpperCase()} GRADE`
+      : p.id === "totto"
+      ? "TOTTO GRADE"
+      : legendary
+      ? "LEGENDARY GRADE"
+      : `${p.shortName.toUpperCase()} GRADE`;
     modalGradeNext.textContent = gInfo.nextGrade
       ? `Next: ${gInfo.nextGrade} at ${gInfo.nextMin}m`
       : "Top Grade Achieved!";
@@ -3350,7 +3790,15 @@ body {
     finalTypeBestEl.textContent = `${typeBestVal.toFixed(1)}m · ${typeBestG.displayGrade}`;
 
     newRecordBanner.classList.remove("crimson-banner");
-    if (justUnlockedTotto) {
+    if (justUnlockedCustom) {
+      newRecordBanner.textContent = "CUSTOM MODE UNLOCKED! CHECK SETTINGS TO BUILD YOUR CLIMBER.";
+      newRecordBanner.classList.remove("hidden");
+      showToast("Custom Mode unlocked! Build your climber in Settings.", 4500);
+    } else if (gainedCustomPts > 0) {
+      newRecordBanner.textContent = `+${gainedCustomPts} CUSTOM STAT POINT${gainedCustomPts > 1 ? "S" : ""} EARNED!`;
+      newRecordBanner.classList.remove("hidden");
+      showToast(`Earned +${gainedCustomPts} Custom stat point${gainedCustomPts > 1 ? "s" : ""}!`, 3500);
+    } else if (justUnlockedTotto) {
       newRecordBanner.textContent = "THE REAL LEGENDARY CLIMBER IS UNLOCKED — PEOPLE CALL HIM TOTTO!";
       newRecordBanner.classList.remove("hidden");
       showToast("The real legendary climber is unlocked — people call him Totto!", 4500);
@@ -3977,11 +4425,18 @@ body {
 
     const typeBest = getTypeBest(state.profile.id);
     const typeBestG = getVGradeInfo(typeBest, legendary);
-    typeBestLabel.textContent = state.profile.id === "totto" ? "TOTTO BEST" : legendary ? "LEGEND BEST" : `${state.profile.shortName.toUpperCase()} BEST`;
+    typeBestLabel.textContent = state.profile.isCustom
+      ? `${state.profile.shortName.toUpperCase()} BEST`
+      : state.profile.id === "totto"
+      ? "TOTTO BEST"
+      : legendary
+      ? "LEGEND BEST"
+      : `${state.profile.shortName.toUpperCase()} BEST`;
     typeBestValue.textContent = typeBest.toFixed(1);
     typeBestGrade.textContent = typeBestG.displayGrade;
-    typeBestCard.classList.toggle("legendary", legendary && !state.profile.isTotto);
+    typeBestCard.classList.toggle("legendary", legendary && !state.profile.isTotto && !state.profile.isCustom);
     typeBestCard.classList.toggle("totto", Boolean(state.profile.isTotto));
+    typeBestCard.classList.toggle("custom", Boolean(state.profile.isCustom));
 
     hudBodyName.textContent = state.profile.shortName;
     const dot = bodyBadgeBtn.querySelector(".body-dot");
@@ -4165,11 +4620,15 @@ body {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Major Pac-Man reach sector for the active limb (blocks excessive cross-body reach)
+    // Full 360° reach circle when Flexibility is unlocked, else major Pac-Man sector
     ctx.beginPath();
-    ctx.moveTo(activeCenter.x, activeCenter.y);
-    ctx.arc(activeCenter.x, activeCenter.y, activeLimb.maxR, sec.start, sec.end);
-    ctx.closePath();
+    if (p.fullCircleReach) {
+      ctx.arc(activeCenter.x, activeCenter.y, activeLimb.maxR, 0, Math.PI * 2);
+    } else {
+      ctx.moveTo(activeCenter.x, activeCenter.y);
+      ctx.arc(activeCenter.x, activeCenter.y, activeLimb.maxR, sec.start, sec.end);
+      ctx.closePath();
+    }
     ctx.fillStyle = activeLimb.ringColor;
     ctx.fill();
 
@@ -4179,7 +4638,7 @@ body {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    if (!isHand && settings.noFootAboveHead) {
+    if (!isHand && settings.noFootAboveHead && !p.allowLegAboveHead) {
       const sHead = worldToScreen(joints.headX, joints.headY);
       const halfSpan = activeLimb.maxR * 0.92;
       ctx.strokeStyle = "rgba(220, 38, 38, 0.42)";
@@ -4504,6 +4963,27 @@ body {
       ctx.fill();
       ctx.stroke();
       ctx.restore();
+    } else if (p.isCustom) {
+      // Custom Climber: teal headband + wrist tape
+      ctx.save();
+      ctx.translate(sHead.x, sHead.y);
+      ctx.rotate(fallAngle);
+      ctx.strokeStyle = "#14b8a6";
+      ctx.lineWidth = 2.8;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-8, -3);
+      ctx.lineTo(8, -3);
+      ctx.stroke();
+      ctx.restore();
+
+      [sLH, sRH].forEach((hp) => {
+        ctx.beginPath();
+        ctx.arc(hp.x, hp.y, 10.5, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(13, 148, 136, 0.35)";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      });
     }
     ctx.restore();
   }
@@ -4815,6 +5295,21 @@ body {
     const bodyCol = gold ? "#a16207" : red ? "#dc2626" : "#0f172a";
 
     // Match the cover-art poses at a larger 60x74 icon size
+    if (profile.isCustom) {
+      return `<svg width="60" height="74" viewBox="0 0 60 76" fill="none" aria-hidden="true">
+        <g stroke="#0f172a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="30" y1="30" x2="30" y2="54" stroke-width="3.6"/>
+          <polyline points="30,30 17,40 16,52"/>
+          <polyline points="30,30 43,40 44,52"/>
+          <polyline points="30,54 23,64 23,73"/>
+          <polyline points="30,54 37,64 37,73"/>
+        </g>
+        <circle cx="30" cy="19" r="5.5" fill="#0f172a"/>
+        <line x1="25" y1="17" x2="35" y2="17" stroke="#14b8a6" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="16" cy="52" r="2.3" fill="#0d9488"/>
+        <circle cx="44" cy="52" r="2.3" fill="#0d9488"/>
+      </svg>`;
+    }
     if (baseId === "static_climber") {
       const accStroke = red ? "#ef4444" : "#16a34a";
       const bagFill = red ? "#991b1b" : "#475569";
@@ -4928,9 +5423,9 @@ body {
     }
 
     const createCardElement = (profile, opts = {}) => {
-      const { isLegend = false, isTotto = false, isCrimson = false, locked = false, baseId = null, crimsonUnlocked = false } = opts;
+      const { isLegend = false, isTotto = false, isCrimson = false, isCustom = false, locked = false, baseId = null, crimsonUnlocked = false } = opts;
       const bestM = records.typeBests[profile.id] || 0;
-      const bestG = getVGradeInfo(bestM, isLegend || isTotto);
+      const bestG = getVGradeInfo(bestM, isLegend || isTotto || isCustom);
 
       const card = document.createElement("div");
       card.setAttribute("role", "button");
@@ -4940,6 +5435,7 @@ body {
         isLegend ? "legendary-card" : "",
         isCrimson ? "crimson-card" : "",
         isTotto ? "totto-card" : "",
+        isCustom ? "custom-card" : "",
         locked ? "locked" : "",
         pendingBodyType === profile.id ? "selected" : "",
       ].filter(Boolean).join(" ");
@@ -4961,11 +5457,13 @@ body {
              <button type="button" class="mode-seg${!isCrimson ? " active-normal" : ""}" data-mode="normal">Normal</button>
              <button type="button" class="mode-seg${isCrimson ? " active-crimson" : " hint-crimson"}" data-mode="awaken">Awaken</button>
            </div>`
+        : isCustom
+        ? `<button type="button" class="custom-customize-btn">Customize (${records.custom.points} pt${records.custom.points === 1 ? "" : "s"})</button>`
         : "";
 
-      const armFillClass = isCrimson ? " crimson" : isTotto ? " totto-gold" : isLegend ? " gold" : "";
-      const legFillClass = isCrimson ? " crimson" : isTotto ? " totto-gold" : " legs";
-      const endFillClass = isCrimson ? " crimson" : isTotto ? " totto-gold" : " endurance";
+      const armFillClass = isCrimson ? " crimson" : isTotto ? " totto-gold" : isCustom ? " teal" : isLegend ? " gold" : "";
+      const legFillClass = isCrimson ? " crimson" : isTotto ? " totto-gold" : isCustom ? " teal" : " legs";
+      const endFillClass = isCrimson ? " crimson" : isTotto ? " totto-gold" : isCustom ? " teal" : " endurance";
 
       card.innerHTML = `
         <div class="body-card-top">
@@ -5036,6 +5534,17 @@ body {
         });
       }
 
+      if (isCustom) {
+        const customizeBtn = card.querySelector(".custom-customize-btn");
+        if (customizeBtn) {
+          customizeBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            pendingBodyType = "custom";
+            openCustomBuilder();
+          });
+        }
+      }
+
       return card;
     };
 
@@ -5062,7 +5571,157 @@ body {
     if (tottoUnlocked) {
       bodyTypeGrid.appendChild(createCardElement(BODY_TYPES.totto, { isTotto: true }));
     }
+
+    // 7: Custom Mode (unlocked once Totto reaches V12 / 55.2m)
+    if (isCustomUnlocked()) {
+      bodyTypeGrid.appendChild(createCardElement(buildCustomProfile(), { isCustom: true }));
+    }
   }
+
+  // --- Custom Builder Modal Logic ---
+  const CUSTOM_STAT_DEFS = [
+    { key: "arm", label: "Arm Length", desc: "+10 max arm reach" },
+    { key: "leg", label: "Leg Length", desc: "+10 max leg reach" },
+    { key: "recovery", label: "Recovery", desc: "+5/s rest (2 legs)" },
+    { key: "endurance", label: "Endurance", desc: "-1/s drain (1 & 0 legs, min 0)" },
+    { key: "dyno", label: "Dyno", desc: "-0.2 dyno cost (min 0)" },
+  ];
+
+  const CUSTOM_ABILITY_DEFS = [
+    { key: "autoFootOnDyno", label: "Auto-Foot on Dyno", desc: "Auto-sticks 1 foot after a dyno" },
+    { key: "hasDoubleDyno", label: "Double Dyno", desc: "Requires Auto-Foot on Dyno", req: "autoFootOnDyno" },
+    { key: "canMatchCrimp", label: "2-Hand Crimp", desc: "Match both hands on Crimps" },
+    { key: "canFootDualTexture", label: "Dual-Texture Footwork", desc: "Stand feet on Dual-Tex indefinitely" },
+    { key: "restOnThreeLimbs", label: "3-Limb Rest", desc: "Rest whenever 3+ limbs hold" },
+    { key: "allowLegAboveHead", label: "Leg Above Head", desc: "Lift feet above head freely" },
+    { key: "fullCircleReach", label: "Flexibility (360°)", desc: "Full 360° hand & leg reach" },
+  ];
+
+  function countSpentCustomPoints(c) {
+    let spent = 0;
+    for (const k of Object.keys(c.upgrades)) spent += c.upgrades[k] || 0;
+    for (const k of Object.keys(c.abilities)) {
+      if (c.abilities[k]) spent += 1;
+    }
+    return spent;
+  }
+
+  function renderCustomBuilder() {
+    const c = records.custom;
+    const p = buildCustomProfile(c);
+    customNameInput.value = c.name || "Custom";
+    customPtsPill.textContent = `${c.points} pt${c.points === 1 ? "" : "s"}`;
+    customPtsPill.classList.toggle("empty", c.points <= 0);
+
+    customSummaryBar.innerHTML = `
+      <div class="custom-sum-cell"><span>Arm</span><strong>${p.armMaxR}</strong></div>
+      <div class="custom-sum-cell"><span>Leg</span><strong>${p.legMaxR}</strong></div>
+      <div class="custom-sum-cell"><span>Rest</span><strong>+${p.recover2Legs}/s</strong></div>
+      <div class="custom-sum-cell"><span>Drain</span><strong>-${p.drain1Leg}/-${p.drain0Legs}</strong></div>
+      <div class="custom-sum-cell"><span>Dyno</span><strong>${p.dynoCostScale.toFixed(2)}×</strong></div>
+    `;
+
+    customStatsGrid.innerHTML = "";
+    for (const def of CUSTOM_STAT_DEFS) {
+      const lv = c.upgrades[def.key] || 0;
+      const maxed =
+        (def.key === "endurance" && p.drain1Leg <= 0 && p.drain0Legs <= 0) ||
+        (def.key === "dyno" && p.dynoCostScale <= 0);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "custom-up-btn";
+      btn.disabled = c.points <= 0 || maxed;
+      btn.innerHTML = `
+        <div class="custom-up-info">
+          <strong>${def.label}</strong>
+          <small>${def.desc} · Lv.${lv}</small>
+        </div>
+        <span class="custom-up-badge">${maxed ? "MAX" : "+1 pt"}</span>
+      `;
+      btn.addEventListener("click", () => {
+        if (c.points <= 0 || maxed) return;
+        c.upgrades[def.key] = lv + 1;
+        c.points -= 1;
+        saveRecords();
+        renderCustomBuilder();
+        renderBodyTypeCards();
+      });
+      customStatsGrid.appendChild(btn);
+    }
+
+    customAbilitiesGrid.innerHTML = "";
+    for (const def of CUSTOM_ABILITY_DEFS) {
+      const owned = Boolean(c.abilities[def.key]);
+      const lockedByReq = Boolean(def.req && !c.abilities[def.req]);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `custom-up-btn${owned ? " unlocked" : ""}`;
+      btn.disabled = owned || lockedByReq || c.points <= 0;
+      btn.innerHTML = `
+        <div class="custom-up-info">
+          <strong>${def.label}</strong>
+          <small>${def.desc}</small>
+        </div>
+        <span class="custom-up-badge">${owned ? "ON" : lockedByReq ? "LOCKED" : "1 pt"}</span>
+      `;
+      btn.addEventListener("click", () => {
+        if (owned || lockedByReq || c.points <= 0) return;
+        c.abilities[def.key] = true;
+        c.points -= 1;
+        saveRecords();
+        renderCustomBuilder();
+        renderBodyTypeCards();
+      });
+      customAbilitiesGrid.appendChild(btn);
+    }
+  }
+
+  function openCustomBuilder() {
+    customOpen = true;
+    renderCustomBuilder();
+    customOverlay.classList.remove("hidden");
+  }
+
+  function closeCustomBuilder() {
+    customOpen = false;
+    customOverlay.classList.add("hidden");
+    const cleanName = (customNameInput.value || "Custom").trim().slice(0, 18) || "Custom";
+    records.custom.name = cleanName;
+    saveRecords();
+    renderBodyTypeCards();
+    updateCoverMeta();
+  }
+
+  customNameInput.addEventListener("input", () => {
+    records.custom.name = (customNameInput.value || "Custom").trim().slice(0, 18) || "Custom";
+    saveRecords();
+  });
+
+  closeCustomBtn.addEventListener("click", closeCustomBuilder);
+  customDoneBtn.addEventListener("click", closeCustomBuilder);
+  customOverlay.addEventListener("click", (e) => {
+    if (e.target === customOverlay) closeCustomBuilder();
+  });
+
+  customResetBtn.addEventListener("click", () => {
+    const c = records.custom;
+    const refund = countSpentCustomPoints(c);
+    c.points += refund;
+    c.upgrades = { arm: 0, leg: 0, recovery: 0, endurance: 0, dyno: 0 };
+    c.abilities = {
+      autoFootOnDyno: false,
+      hasDoubleDyno: false,
+      canMatchCrimp: false,
+      canFootDualTexture: false,
+      restOnThreeLimbs: false,
+      allowLegAboveHead: false,
+      fullCircleReach: false,
+    };
+    saveRecords();
+    renderCustomBuilder();
+    renderBodyTypeCards();
+    showToast("Custom stats refunded!", 1600);
+  });
 
   function openSettings() {
     reopenEndOverlay = !overlay.classList.contains("hidden");
@@ -5139,7 +5798,7 @@ body {
     const activeBest = getTypeBest(p.id);
     const ag = getVGradeInfo(activeBest, Boolean(p.separateRecord));
     const pill = document.createElement("span");
-    pill.className = `cover-rec-pill${p.isTotto ? " totto" : p.separateRecord ? " legend" : ""}`;
+    pill.className = `cover-rec-pill${p.isCustom ? " custom" : p.isTotto ? " totto" : p.separateRecord ? " legend" : ""}`;
     pill.textContent = `${p.shortName.toUpperCase()} ${activeBest.toFixed(1)}m · ${ag.displayGrade}`;
     coverRecords.appendChild(pill);
   }
@@ -5207,6 +5866,10 @@ body {
   });
 
   window.addEventListener("keydown", (e) => {
+    if (customOpen) {
+      if (e.code === "Escape") closeCustomBuilder();
+      return;
+    }
     if (e.code === "Escape" && settingsOpen) {
       closeSettings();
       return;
